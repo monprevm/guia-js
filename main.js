@@ -246,7 +246,7 @@ console.log("Nombre:", jugador.nombre);
 console.log("Vida:", jugador.vida);
 console.log("Energía:", jugador.energia);
 console.log("Nivel:", jugador.nivel);
-console.log("Inventario:"; jugador.inventario);
+console.log("Inventario:", jugador.inventario);
 
 
 // Tema 17: objetos y actualización de datos.
@@ -338,52 +338,46 @@ mensaje.textContent = "Bienvenido a la guía de JavaScript";
 // Cambiar también el color del texto desde JavaScript.
 
 // Tema 24: eventos.
-// Consigna:
-// Usar el botón btn.
-// Cada vez que se haga clic, sumar 10 puntos y mostrar el puntaje en pantalla.
+
 const boton = document.getElementById("btn");
 const mensaje = document.getElementById("mensaje");
 
 let puntos = 0;
 
 boton.addEventListener("click", function () {
- // sumar puntos
- // mostrar resultado
+ puntos += 10;
+
+ mensaje.textContent = "Puntaje:" + puntos;
 });
 
 // Tema 25: inputs, eventos y condicionales.
-// Necesidad:
-// Antes de iniciar, el usuario debe ingresar su nombre.
-// Consigna:
-//  Usar el input dato.
-//  Si está vacío, mostrar:
-// Ingresá un nombre para continuar
-// Si tiene texto, mostrar:
-// Bienvenido/a, nombre
+
 const input = document.getElementById("dato");
 const boton = document.getElementById("btn");
 const mensaje = document.getElementById("mensaje");
 
 boton.addEventListener("click", function () {
- // validar input
+    const nombre = input.value;
+
+    if (nombre === "") {
+        mensaje.textContent = "Ingrespa un nombre para continuar";
+    } else {
+        mensaje.textContent = "Bienvenido/a" + nombre;
+    }
 });
 
-// Tema 26: localStorage, JSON.
-// Consigna:
-// Crear un objeto jugador con nombre y puntaje.
-// Guardarlo en localStorage usando JSON.stringify.
-// Luego recuperarlo usando JSON.parse.
 
+// Tema 26: localStorage, JSON.
 const jugador = {
  nombre: "Luna",
  puntaje: 1500
 };
 
-// guardar en localStorage
+localStorage.setItem(jugador, JSON.stringify(jugador));
 
-// recuperar desde localStorage
+const jugadorGuardado = JSON.parse(localStorage.getItem("jugador"));
 
-// mostrar por consola
+console.log(jugadorGuardado);
 
 
 
