@@ -23,6 +23,8 @@ let puntosBase = 100;
 let bonus = 50;
 let penalizacion = 20; 
 
+let puntajeFinal = puntosBase + bonus - penalizacion;
+
 // Tema 3: conversión de datos.
 // Necesidad:
 // Los datos que vienen desde un input llegan como texto, pero muchas veces necesitamos usarlos como números.
@@ -36,11 +38,16 @@ const mensaje = document.getElementById("mensaje");
 boton.addEventListener("click", function () {
  const valor = input.value;
 
+ const numero = Number(valor);
+
+ const resultado = numero + 10;
+
+ mensaje.textContent = "Resultado:" + resultado;
+});
+
 // Convertir valor a número
 // Sumar 10
 // Mostrar el resultado en pantalla
-});
-
 
 // Tema 4: condicional if.
 // Consigna: Crear una variable edad. Si la edad es mayor o igual a 13, mostrar: "Puede jugar". Si no, mostrar: "No puede jugar todavía"
@@ -63,9 +70,9 @@ if (edad > 13) {
 let vida = 100
 if (vida > 70) {
     console.log ("Jugador en buen estado")
-} else if (vida > 30 == vida < 70) {
+} else if (vida >= 30 && vida <= 70) {
     console.log ("Jugador herido")
-} else if (vida > 1 == vida < 29) {
+} else if (vida > 1 && vida < 29) {
     console.log ("JUgador en peligro")
 } else (vida = 0)
     console.log ("GAME OVER!")
@@ -85,14 +92,17 @@ let opcion = "iniciar";
 
 switch (opcion) {
  case "iniciar":
-    console.log ("inicio")
+    console.log ("Inicio");
+    break;
  case "configuracion":
-    console.log ("Configurar datos")
+    console.log ("Configurar datos");
+    break;
  case "créditos":
-    console.log ("Créditos")
+    console.log ("Créditos");
+    break;
  case "salir":
-    console.log ("Saliendo")
-break
+    console.log ("Saliendo");
+break;
 }
 
 
@@ -106,6 +116,11 @@ break
 // 1
 // ¡Comienza!
 
+for (let i= 3; i >= 1; i--) {
+    console.log(i);
+}
+console.log("¡Comienza!");
+
 // Tema 8: acumuladores.
 // Consigna:
 // Crear una variable puntajeTotal en 0.
@@ -114,7 +129,7 @@ break
 let puntajeTotal = 0;
 
 for (let ronda = 1; ronda <= 5; ronda++) {
- // sumar puntos
+ puntajeTotal += 10;
 }
 
 console.log(puntajeTotal);
@@ -130,6 +145,10 @@ console.log(puntajeTotal);
 // la cantidad total de objetos
 
 const inventario = ["espada", "poción", "llave", "escudo", "mapa"];
+
+for (let i = 0; i < inventario.length; i++) {
+    console.log(inventario[i]);
+}
 
 // Tema 10: arrays + bucles.
 // Consigna:
@@ -161,6 +180,14 @@ let mochila = [];
 // Si no, mostrar:
 // Necesitás una llave
 
+let inventario = ["espada", "poción", "llave", "escudo"];
+
+if (inventario.includes("llave")) {
+    console.log("La puerta se abre")
+} else {
+    console.log("Necesitás una llave");
+}
+
 // Tema 13: funciones.
 // Necesidad:
 // No queremos repetir código cada vez que saludamos a un usuario.
@@ -169,7 +196,7 @@ let mochila = [];
 // Bienvenido/a, nombre
 
 function saludarUsuario(nombre) {
- // completar
+ console.log("Bienvenido/a," + nombre);
 }
 
 saludarUsuario("Milo");
@@ -179,7 +206,7 @@ saludarUsuario("Milo");
 // Crear una función calcularVidaRestante(vida, danio) que devuelva la vida restante.
 
 function calcularVidaRestante(vida, danio) {
- // completar
+ return vida - danio;
 }
 
 let resultado = calcularVidaRestante(100, 30);
@@ -192,7 +219,7 @@ console.log(resultado);
 // Crear una arrow function llamada sumar que reciba dos números y devuelva el resultado.
 
 const sumar = (a, b) => {
- // completar
+ return a + b;
 };
 
 console.log(sumar(10, 5));
@@ -214,6 +241,13 @@ const jugador = {
  nivel: 1,
  inventario: ["espada", "poción"]
 };
+
+console.log("Nombre:", jugador.nombre);
+console.log("Vida:", jugador.vida);
+console.log("Energía:", jugador.energia);
+console.log("Nivel:", jugador.nivel);
+console.log("Inventario:"; jugador.inventario);
+
 
 // Tema 17: objetos y actualización de datos.
 // Necesidad:
